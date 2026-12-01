@@ -375,7 +375,7 @@ export default {
                 }
                 const section = targetSystem.element.querySelector('section')
                 const metaMark = appendNewElement(section, 'metaMark')
-                metaMark.setAttribute('function', 'navigation')
+                metaMark.setAttribute('func', 'navigation')
                 metaMark.setAttribute('x', positionX)
                 metaMark.setAttribute('y', positionY)
                 metaMark.setAttribute('target', '#')
