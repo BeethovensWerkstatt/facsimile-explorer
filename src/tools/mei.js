@@ -560,7 +560,10 @@ function getDiplomaticDir (annotElem, dir, bbox) {
   dir.setAttribute('width', (parseFloat(bbox.mm.w)).toFixed(1))
   dir.setAttribute('y', bbox.mm.y)
   dir.setAttribute('staff', annotElem.getAttribute('staff').replace(/\s+/g, ' ').trim().split(' ')[0])
-  dir.innerHTML = annotElem.innerHTML.replace(/\s+/g, ' ').trim()
+  const dirText = annotElem.innerHTML.replace(/\s+/g, ' ').trim()
+  const xml = new DOMParser().parseFromString(`<dir xmlns="http://www.music-encoding.org/ns/mei">${dirText}</dir>`, 'text/xml')
+  dir.innerHTML = ''
+  dir.append(...Array.from(xml.documentElement.childNodes).map(node => dir.ownerDocument.importNode(node, true)))
 }
 
 /**
