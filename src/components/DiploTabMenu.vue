@@ -86,9 +86,9 @@
         <div class="value string button" :onClick="initLineheight" v-else>add attribute</div>
     </div>
     <div class="entry" v-if="isDir">
-        <label>@rotation</label>
+        <label>@rotate</label>
         <div class="value" v-if="hasRotation">
-            <SliderInput label="" getterName="activeDiploTransElementAttValue" idParam="rotation" setterName="setActiveDiploTransElementAttValue" :min="-180" :max="180" :step="1" :readOnly="false"/>
+            <SliderInput label="" getterName="activeDiploTransElementAttValue" idParam="rotate" setterName="setActiveDiploTransElementAttValue" :min="-180" :max="180" :step="1" :readOnly="false"/>
         </div>
         <div class="value string button" :onClick="initRotation" v-else>add attribute</div>
     </div>
@@ -130,7 +130,7 @@ export default {
       this.$store.dispatch('setActiveDiploTransElementAttValue', { id: 'lineheight', value: 6 })
     },
     initRotation () {
-      this.$store.dispatch('setActiveDiploTransElementAttValue', { id: 'rotation', value: 0 })
+      this.$store.dispatch('setActiveDiploTransElementAttValue', { id: 'rotate', value: 0 })
     },
     swapActiveDiploTransElementYandY2 () {
       const y = this.$store.getters.activeDiploTransElementAttValue('y')
@@ -231,8 +231,8 @@ export default {
     },
     hasRotation () {
       const elem = this.$store.getters.activeDiploTransElement
-      return elem && elem.hasAttribute('rotation')
-      // const val = this.$store.getters.activeDiploTransElementAttValue('rotation')
+      return elem && elem.hasAttribute('rotate')
+      // const val = this.$store.getters.activeDiploTransElementAttValue('rotate')
       // return val !== null
     },
     isCurve () {
