@@ -563,7 +563,13 @@ function getDiplomaticDir (annotElem, dir, bbox) {
   const dirText = annotElem.innerHTML.replace(/\s+/g, ' ').trim()
   const xml = new DOMParser().parseFromString(`<dir xmlns="http://www.music-encoding.org/ns/mei">${dirText}</dir>`, 'text/xml')
   dir.innerHTML = ''
-  dir.append(...Array.from(xml.documentElement.childNodes).map(node => dir.ownerDocument.importNode(node, true)))
+  dir.append(...Array.from(xml.documentElement.childNodes).map(node => {
+    const n = dir.ownerDocument.importNode(node, true)
+    if (n.nodeType === Node.ELEMENT_NODE && n.hasAttribute('xmlns') && n.getAttribute('xmlns') === 'http://www.music-encoding.org/ns/mei') {
+      n.removeAttribute('xmlns')
+    }
+    return n
+  }))
 }
 
 /**
