@@ -818,7 +818,7 @@ function getDiplomaticCurve (annotElem, curve, bbox) {
  */
 function getPitchClarificationLetter (annotElem, metaMark, bbox) {
   try {
-    metaMark.setAttribute('function', 'clarification')
+    metaMark.setAttribute('func', 'clarification')
     metaMark.setAttribute('x', (parseFloat(bbox.mm.x)).toFixed(1))
     metaMark.setAttribute('width', (parseFloat(bbox.mm.w)).toFixed(1))
     metaMark.setAttribute('y', bbox.mm.y)
